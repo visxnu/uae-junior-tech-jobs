@@ -1,0 +1,63 @@
+ad_id,title,category,emirate,posted_date,experience_asked,skills_noted,work_type,pay_stated,degree
+1,Software Developer,Software,Dubai,2026-12-09,1 to 5 years,Java; Python; Go; SQL; JavaScript; TypeScript,Full time,Not stated,Not recorded
+2,CRM and Automation Developer,Software,Sharjah,2026-12-10,Not stated,n8n; WhatsApp API; CRM,Full time,"AED 3,000 to 15,000, visa, insurance",Not recorded
+3,Technical Support Engineer,IT support,Dubai,2026-12-11,See ad,IT support,Full time,"AED 2,000 to 3,000",Not recorded
+4,AI Automation Specialist,AI,Abu Dhabi,2026-12-14,Junior and senior,AI automation; LLMs; workflow tools,Full time,"Up to AED 21,000 (all levels)",Not recorded
+5,AI Developer and Cybersecurity Engineer,AI,Dubai,2026-12-14,2 to 3 years,AI apps and agents; security,Full time,Not stated,Not recorded
+6,Business Analytics and PMO Intern,Data,Dubai,2026-12-14,Student or recent graduate,Excel; Power BI; reporting,Internship,Not stated,Asked for
+7,Buying Coordinator,Data,Dubai,2026-12-14,Not stated,Excel pivots and lookups; data modelling; Power Query,Full time,Not stated,Not recorded
+8,PC Technician,IT support,Ras Al Khaimah,2026-12-14,2 years,Windows; macOS; service desk,"Full time, shifts",Not stated,Not recorded
+9,Programmer Specialist,AI,Dubai,2026-12-14,Not stated,Automation; system integration; AI tools,Full time,Not stated,Not recorded
+10,Transaction Follow Up Software Developer,Software,Abu Dhabi,2026-12-15,Not stated,Software development,Full time,Not stated,Not recorded
+11,Data Integration Engineer,Software,Dubai,2026-12-16,Not stated,Python or Java; SQL; Linux; GitLab,Full time,Not stated,Not recorded
+12,Full Stack Laravel and React Developer,Software,Abu Dhabi,2026-12-16,See ad,React; Laravel; PHP,Full time,"AED 3,000 to 4,500",Not recorded
+13,Trans Planning Data Analyst,Data,Dubai,2026-12-16,Entry level,Excel; SQL; reporting,"Full time, shifts",Not stated,Not recorded
+14,AI Capability Programme Delivery,AI,Abu Dhabi,2026-12-17,Not stated,AI knowledge; running training programmes,Full time,Not stated,Not recorded
+15,AI Infrastructure Engineer,AI,Dubai,2026-12-17,Not stated,Linux; running AI models locally; GPUs,Full time,Not stated,Not recorded
+16,I.T. Coordinator,IT support,Dubai,2026-12-17,Not stated,Hotel IT support,Full time,Not stated,Not recorded
+17,Kids Robotics and Coding Instructor,Teaching,Ras Al Khaimah,2026-12-17,Not stated,Coding; robotics; teaching,Full time,Not stated,Not recorded
+18,LIMS Software Integration Developer,Software,Not stated,2026-12-17,0 to 2 years,SQL; Python; REST APIs; databases,Full time,Not stated,Asked for
+19,Mid-Level Integration Developer,Software,Dubai,2026-12-17,2 to 4 years,React; TypeScript; Go; REST; PostgreSQL,Full time,Not stated,Not recorded
+20,QA Frontend Automation Engineer,Software,Abu Dhabi,2026-12-17,Not stated,Playwright; Python; UI testing,Full time,Not stated,Not recorded
+21,Artificial Intelligence Programmer,AI,Not stated,2026-12-18,Not stated,Python; TensorFlow or PyTorch; NLP; APIs,Full time,Not stated,"Asked for, or equivalent"
+22,Data Scientist,Data,Dubai,2026-12-18,Not stated,Python; predictive models; visualisation,Full time,Not stated,Not recorded
+23,Full Stack Developer,Software,Dubai,2026-12-18,Not stated,React; Node; Express; REST; SQL,Full time,Not stated,Not recorded
+24,IT Intern,IT support,Dubai,2026-12-18,Student or recent graduate,Hardware; Windows; networking basics,Internship,Not stated,Not recorded
+25,IT Technician,IT support,Abu Dhabi,2026-12-18,2 years,Office 365; helpdesk,Full time,Not stated,Not recorded
+26,Information Technology Officer,IT support,Dubai,2026-12-18,2 years,Hotel IT support,Full time,Not stated,Not recorded
+27,Information Technology Officer,IT support,Dubai,2026-12-18,2 years,Hotel IT support,Full time,Not stated,Not recorded
+28,Research Operations Associate,Data,Dubai,2026-12-18,1 year,Data tracking; process metrics,Full time,Not stated,Not recorded
+29,"Trainee, Order Management",Data,Dubai,2026-12-18,Entry level,Data checks; Excel; ERP helpful,Trainee,Not stated,Not recorded
+30,Business Data Steward,Data,Dubai,2026-12-19,Not stated,SAP master data; SharePoint; dashboards,Full time,Not stated,Not recorded
+31,IT Infrastructure Executive,IT support,Dubai,2026-12-19,First level,Network; Active Directory; backup,Full time,Not stated,Not recorded
+32,Software Engineer,Software,Not stated,2026-12-19,"Not stated, entry level",Python or JavaScript; APIs; databases; Git,"Full time, remote",Not stated,Not recorded
+33,ReactJS Developer,Software,Not stated,2026-12-20,Not stated,React,Full time,Not stated,Not recorded
+34,Senior Data Executive,Data,Umm Al Quwain,2026-12-20,2 to 4 years,Excel; MIS reports,Full time,"AED 4,000 to 5,000",Asked for
+35,IT Intern,Data,Dubai,2026-12-21,Student or recent graduate,Power BI; Azure; databases; GitHub; Postman,Internship,Not stated,Asked for
+36,IT Technical Support Engineer,IT support,Dubai,2026-12-21,1 to 3 years,Databases; log analysis; monitoring,Full time,Not stated,Not recorded
+37,Junior Sales Analyst,Data,Dubai,2026-12-21,2 years,Excel; queries; dashboards,Full time,Not stated,Asked for
+38,Operations Support Engineer,IT support,Dubai,2026-12-21,Relevant experience,Linux; SQL; APIs; log analysis,Full time,Not stated,Not recorded
+39,Software Engineer,Software,Dubai,2026-12-21,Practical experience accepted,Python or JavaScript; code review,Hourly contract,USD 20 to 100 per hour,Not recorded
+40,Software Engineer,Software,Dubai,2026-12-21,Not stated,Python or Node; REST APIs; SQL; cloud; CI/CD,Full time,Not stated,Not recorded
+41,Solo Quant Data Engineer,Data,Dubai,2026-12-21,Junior considered,Python; SQL; data pipelines,Full time,Not stated,Not recorded
+42,VDI Support Engineer L1,IT support,Abu Dhabi,2026-12-21,First level,Monitoring dashboards; ServiceDesk Plus,Contract,Not stated,Not recorded
+43,Full Stack with Automation,Software,Dubai,2026-12-22,Not stated,Node; Docker; Kubernetes; message queues,Full time,Not stated,Not recorded
+44,IT Support Engineer,IT support,Dubai,2026-12-23,2 to 4 years,Desktop support,Full time,Not stated,Not recorded
+45,IT Support Specialist,IT support,Dubai,2026-12-23,2 to 4 years,Desktop support,Full time,Not stated,Not recorded
+46,Web Developer,Software,Dubai,2026-12-23,1 year web and 1 year real estate,HTML; CSS; SEO,Full time,Not stated,Not recorded
+47,AI and Full Stack Software Engineer,AI,Dubai,2026-12-24,Not stated,Python; JavaScript; TypeScript; AI agents; OpenAI APIs,Full time,Not stated,Not recorded
+48,Data Engineer,Data,Dubai,2026-12-24,Entry level,SQL; Python; data pipelines,Full time,Not stated,Not recorded
+49,Help Desk Engineer,IT support,Not stated,2026-12-24,Relevant experience,Fault finding; customer service,Full time,Not stated,Not recorded
+50,Information Technology Specialist,IT support,Dubai,2026-12-24,Not stated,Desktop; network; servers; CCTV,Full time,Not stated,Not recorded
+51,Junior Data Engineer,Data,Abu Dhabi,2026-12-24,Internships not counted,Python; SQL; data pipelines,Full time,Not stated,Asked for
+52,QE Automation Engineer,Software,Dubai,2026-12-24,Not stated,Python; Playwright; SQL; Jenkins,24-month contract,Not stated,Not recorded
+53,Software and Hardware Test Engineer,Software,Dubai,2026-12-24,Entry level,Python or Java; testing,Full time,Not stated,Asked for
+54,Deskside Support Specialist,IT support,Abu Dhabi,2026-12-25,Internship accepted,Hardware and software support,Full time,Not stated,Asked for
+55,Generative AI Engineer,AI,Abu Dhabi,2026-12-25,Not stated,AI agents; workflow automation; creative AI,Full time,Not stated,Not recorded
+56,IT Desktop Support Engineer,IT support,Sharjah,2026-12-25,2 years,Windows; Mac; Active Directory,Full time,Not stated,Not recorded
+57,IT Helpdesk,IT support,Abu Dhabi,2026-12-25,1 to 2 years,Windows; Office 365; Active Directory; networking,Full time,Not stated,"Asked for, or equivalent"
+58,Online Coding Instructor,Teaching,Dubai,2026-12-25,Not stated,Python; teaching children online,"Contract or part time, ask",Not stated,Not recorded
+59,Associate Forward Deployed Engineer,AI,Not stated,2026-12-26,Not stated,Python; APIs; command line; Git,Hourly contract,Not stated,Not recorded
+60,Frontend Developer,Software,Sharjah,2026-12-26,"Entry level, projects accepted",HTML; CSS; JavaScript; React; REST APIs; Git,Full or part time,Not stated,Not recorded
+61,"IT Associate, AI and IT Infrastructure",IT support,Dubai,2026-12-26,Not stated,IT systems; AI tools; integration; websites; security,Full time,Not stated,Not recorded
+62,Junior Machine Learning Engineer,AI,Not stated,2026-12-26,Junior,Python; machine learning,"Contract, remote",Not stated,Asked for
