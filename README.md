@@ -1,15 +1,16 @@
 # UAE junior tech jobs: what do the ads ask for?
 
-**First answer, from 62 job ads posted in December 2026:** Python (18 ads) and SQL (13 ads) are the skills named most often. Only 6 ads state the pay.
+**Answer so far, from 82 job ads posted in December 2026:** Python (22 ads), APIs (18) and SQL (15) are named most often. Of the 17 newest ads where I checked, only 6 insist on a bachelor's degree. Only 10 of the 82 ads state the pay.
 
-This is a small sample chosen by hand, so it describes these 62 ads and not the whole UAE market.
+This is a small sample chosen by hand, so it describes these 82 ads and not the whole UAE market.
 
 ## Findings so far
-- **Software jobs:** Python is named in 9 of 18 ads, and APIs and SQL in 7 each.
-- **Data jobs:** Excel comes first, in 6 of 13 ads, ahead of SQL and Power BI or other dashboards at 5 each.
-- **AI jobs:** AI agents and language models are named in 5 of 10 ads, more than Python (4).
-- **Experience:** more than half of the ads (35 of 62) don't make the number of years clear. 11 accept people with none.
-- **Pay:** 56 of 62 ads don't state it.
+- **Degree:** of 17 ads checked, 6 ask for a bachelor's degree. The other 11 accept something equivalent (3) or a diploma (2), only prefer a degree (1), or don't mention one (5).
+- **Software jobs:** APIs are named in 10 of 22 ads, Python in 9, and JavaScript or TypeScript in 8.
+- **Data jobs:** Excel and dashboards such as Power BI are each named in 9 of 18 ads, ahead of SQL (6).
+- **AI jobs:** AI agents and language models are named in 8 of 13 ads, and Python in 7.
+- **Experience:** about half of the ads (43 of 82) don't make the number of years clear. 14 accept people with none.
+- **Pay:** 72 of 82 ads don't state it.
 
 All tables: [`docs/findings.md`](docs/findings.md)
 
@@ -24,8 +25,10 @@ What do employers in the UAE ask for in junior AI, software, data and IT support
 ## Limits
 - **The sample is not random.** The ads were picked during a job search because they looked suitable for someone who knows Python, SQL and AI. That makes those skills look more common than they are across the market.
 - **The notes name the main skills, not every skill in the ad.** Real counts could be higher.
-- **The degree column is incomplete.** "Not recorded" doesn't mean that no degree is needed, so there is no finding about degrees yet.
-- Only 17 ads name an emirate other than Dubai, which is too few to compare places.
+- **The degree result uses only 17 ads.** For the first 62 ads, a degree was noted only when it looked like a problem, so counting them would give a wrong picture. Ads added since 31 December have it recorded each time it could be read.
+- **Some posting dates are approximate**, because job sites often show "3 days ago" instead of a date.
+- Ads that ask for 4 or more years, or are only for UAE nationals, are left out.
+- Only 21 ads name an emirate other than Dubai, which is too few to compare places.
 - Company names, recruiters, contact details and links are left out on purpose.
 
 ## How to run
@@ -38,7 +41,7 @@ python build.py
 To run the tests: `pip install pytest`, then `python -m pytest`.
 
 ## Next steps
-- [ ] Record the degree requirement for every new ad
+- [x] Record the degree requirement for every new ad
 - [ ] Add newer ads each week
 - [ ] Add charts
 

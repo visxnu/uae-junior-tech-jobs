@@ -17,6 +17,8 @@ from skills import find_skills, minimum_years  # noqa: E402
     ("Excel pivots and lookups; Power Query", ["Excel"]),
     ("Monitoring dashboards", []),                            # IT monitoring, not reporting
     ("Google", []),                                           # not Go
+    ("LLM APIs", ["APIs", "AI agents and LLMs"]),
+    ("NestJS", ["Node.js"]),
     ("Hotel IT support", []),
 ])
 def test_find_skills(notes, expected):
@@ -40,9 +42,9 @@ def test_every_ad_is_loaded():
 
 def test_skill_counts_on_a_small_file(tmp_path):
     small = tmp_path / "ads.csv"
-    head = "ad_id,title,category,emirate,posted_date,experience_asked,skills_noted,work_type,pay_stated,degree\n"
+    head = "ad_id,title,category,emirate,posted_date,experience_asked,skills_noted,work_type,pay_stated,degree,added_on\n"
     small.write_text(head + "".join(
-        f"{n},Job,Data,Dubai,2026-12-0{n},{years},{notes},Full time,Not stated,Not recorded\n"
+        f"{n},Job,Data,Dubai,2026-12-0{n},{years},{notes},Full time,Not stated,Not recorded,2026-12-31\n"
         for n, years, notes in [(1, "2 years", "SQL; Excel"), (2, "Entry level", "SQL; PostgreSQL"),
                                 (3, "Not stated", "Desktop support")]), encoding="utf-8")
     db = load(small)
@@ -50,6 +52,25 @@ def test_skill_counts_on_a_small_file(tmp_path):
         ("Excel", 1), ("SQL", 2)]
     years = db.execute(dict(questions())["Fewest years of experience accepted"]).fetchall()
     assert years == [("None", 1), ("2 or more", 1), ("Not clear from the ad", 1)]
+
+
+def test_degree_question_ignores_the_older_ads():
+    # The first 62 ads include some marked "Asked for". They must not be counted.
+    db = load()
+    query = dict(questions())["Do they ask for a bachelor's degree?"]
+    counted = sum(ads for _, ads in db.execute(query))
+    recorded = db.execute("""SELECT COUNT(*) FROM ads
+                             WHERE ad_id > 62 AND degree <> 'Not recorded'""").fetchone()[0]
+    assert counted == recorded > 0
+
+
+def test_values_in_the_data_are_spelled_the_same_way():
+    db = load()
+    degrees = {row[0] for row in db.execute("SELECT DISTINCT degree FROM ads")}
+    assert degrees <= {"Asked for", "Asked for, or equivalent", "Preferred", "Diploma accepted",
+                       "Not mentioned", "Not recorded"}
+    categories = {row[0] for row in db.execute("SELECT DISTINCT category FROM ads")}
+    assert categories == {"AI", "Data", "Software", "IT support", "Teaching"}
 
 
 def test_no_contact_details_or_links_in_the_data():

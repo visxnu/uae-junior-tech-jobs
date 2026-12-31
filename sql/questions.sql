@@ -47,3 +47,12 @@ SELECT CASE WHEN pay_stated = 'Not stated' THEN 'No' ELSE 'Yes' END AS "Pay stat
 FROM   ads
 GROUP  BY 1
 ORDER  BY 2 DESC;
+
+-- name: Do they ask for a bachelor's degree?
+-- Only ads added since 31 December 2026. Before that, a degree was noted only when it looked
+-- like a problem, so counting the older ads would give a wrong picture.
+SELECT degree AS "Bachelor's degree", COUNT(*) AS "Ads"
+FROM   ads
+WHERE  added_on >= '2026-12-31' AND degree <> 'Not recorded'
+GROUP  BY degree
+ORDER  BY COUNT(*) DESC, degree;

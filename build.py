@@ -20,16 +20,17 @@ def load(csv_path=ROOT / "data" / "ads.csv", database=":memory:"):
     db.executescript("""
         CREATE TABLE ads (
             ad_id INTEGER PRIMARY KEY, title TEXT, category TEXT, emirate TEXT,
-            posted_date TEXT, min_years INTEGER, work_type TEXT, pay_stated TEXT, degree TEXT);
+            posted_date TEXT, min_years INTEGER, work_type TEXT, pay_stated TEXT, degree TEXT,
+            added_on TEXT);
         CREATE TABLE ad_skills (
             ad_id INTEGER REFERENCES ads, skill TEXT, PRIMARY KEY (ad_id, skill));
     """)
     with open(csv_path, encoding="utf-8", newline="") as f:
         for ad in csv.DictReader(f):
-            db.execute("INSERT INTO ads VALUES (?,?,?,?,?,?,?,?,?)", (
+            db.execute("INSERT INTO ads VALUES (?,?,?,?,?,?,?,?,?,?)", (
                 ad["ad_id"], ad["title"], ad["category"], ad["emirate"], ad["posted_date"],
                 minimum_years(ad["experience_asked"]), ad["work_type"], ad["pay_stated"],
-                ad["degree"]))
+                ad["degree"], ad["added_on"]))
             db.executemany("INSERT INTO ad_skills VALUES (?,?)",
                            [(ad["ad_id"], skill) for skill in find_skills(ad["skills_noted"])])
     return db
