@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 416" width="760" height="416" font-family="system-ui,-apple-system,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif" role="img">
+<title>Python is the skill named most often</title><desc>Python: 22, APIs: 18, SQL: 15, AI agents and LLMs: 10, JavaScript or TypeScript: 10, Power BI and dashboards: 10, Excel: 9, Automation: 7, Git: 7, Node.js: 6</desc>
+<text x="0" y="24" font-size="20" font-weight="600" fill="#1f2328">Python is the skill named most often</text>
+<text x="0" y="48" font-size="15" fill="#59636e">Number of ads that name each skill, out of 82</text>
+<path d="M220 76H706.0a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H220z" fill="#2a78d6"/><text x="208" y="91" font-size="15" text-anchor="end" fill="#1f2328">Python</text><text x="718.0" y="91" font-size="15" fill="#1f2328">22</text>
+<path d="M220 110H616.9a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H220z" fill="#2a78d6"/><text x="208" y="125" font-size="15" text-anchor="end" fill="#1f2328">APIs</text><text x="628.9" y="125" font-size="15" fill="#1f2328">18</text>
+<path d="M220 144H550.1a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H220z" fill="#2a78d6"/><text x="208" y="159" font-size="15" text-anchor="end" fill="#1f2328">SQL</text><text x="562.1" y="159" font-size="15" fill="#1f2328">15</text>
+<path d="M220 178H438.7a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H220z" fill="#2a78d6"/><text x="208" y="193" font-size="15" text-anchor="end" fill="#1f2328">AI agents and LLMs</text><text x="450.7" y="193" font-size="15" fill="#1f2328">10</text>
+<path d="M220 212H438.7a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H220z" fill="#2a78d6"/><text x="208" y="227" font-size="15" text-anchor="end" fill="#1f2328">JavaScript or TypeScript</text><text x="450.7" y="227" font-size="15" fill="#1f2328">10</text>
+<path d="M220 246H438.7a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H220z" fill="#2a78d6"/><text x="208" y="261" font-size="15" text-anchor="end" fill="#1f2328">Power BI and dashboards</text><text x="450.7" y="261" font-size="15" fill="#1f2328">10</text>
+<path d="M220 280H416.5a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H220z" fill="#2a78d6"/><text x="208" y="295" font-size="15" text-anchor="end" fill="#1f2328">Excel</text><text x="428.5" y="295" font-size="15" fill="#1f2328">9</text>
+<path d="M220 314H371.9a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H220z" fill="#2a78d6"/><text x="208" y="329" font-size="15" text-anchor="end" fill="#1f2328">Automation</text><text x="383.9" y="329" font-size="15" fill="#1f2328">7</text>
+<path d="M220 348H371.9a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H220z" fill="#2a78d6"/><text x="208" y="363" font-size="15" text-anchor="end" fill="#1f2328">Git</text><text x="383.9" y="363" font-size="15" fill="#1f2328">7</text>
+<path d="M220 382H349.6a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H220z" fill="#2a78d6"/><text x="208" y="397" font-size="15" text-anchor="end" fill="#1f2328">Node.js</text><text x="361.6" y="397" font-size="15" fill="#1f2328">6</text>
+</svg>

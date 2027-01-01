@@ -1,4 +1,5 @@
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -7,6 +8,7 @@ import pytest
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 from build import load, questions, report  # noqa: E402
+from charts import bar_chart, draw_all  # noqa: E402
 from skills import find_skills, minimum_years  # noqa: E402
 
 
@@ -81,3 +83,16 @@ def test_no_contact_details_or_links_in_the_data():
 def test_findings_file_is_up_to_date():
     saved = (ROOT / "docs" / "findings.md").read_text(encoding="utf-8")
     assert saved == report(load()), "Run python build.py and commit docs/findings.md"
+
+
+def test_bar_lengths_match_the_numbers():
+    svg = bar_chart("Title", "Subtitle", [("A & B", 10), ("C", 5)], "light")
+    ends = [float(end) + 4 for end in re.findall(r"M220 \d+H([\d.]+)", svg)]
+    assert (ends[0] - 220) == 2 * (ends[1] - 220)
+    assert "A &amp; B" in svg
+
+
+def test_charts_are_up_to_date():
+    for name, svg in draw_all(load(), dict(questions())).items():
+        saved = (ROOT / "docs" / "charts" / name).read_text(encoding="utf-8")
+        assert saved == svg, f"{name} is old. Run python build.py and commit docs/charts"

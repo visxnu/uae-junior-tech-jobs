@@ -1,4 +1,5 @@
-"""Load data/ads.csv into SQLite, run sql/questions.sql and write docs/findings.md.
+"""Load data/ads.csv into SQLite, run sql/questions.sql, and write docs/findings.md
+and the charts in docs/charts.
 
 Usage:
     python build.py
@@ -10,6 +11,7 @@ import re
 import sqlite3
 from pathlib import Path
 
+from charts import draw_all
 from skills import find_skills, minimum_years
 
 ROOT = Path(__file__).parent
@@ -60,6 +62,10 @@ def report(db):
 
 
 if __name__ == "__main__":
-    output = ROOT / "docs" / "findings.md"
-    output.write_text(report(load()), encoding="utf-8")
-    print(f"Wrote {output.relative_to(ROOT)}")
+    db = load()
+    (ROOT / "docs" / "findings.md").write_text(report(db), encoding="utf-8")
+    charts = draw_all(db, dict(questions()))
+    (ROOT / "docs" / "charts").mkdir(exist_ok=True)
+    for name, svg in charts.items():
+        (ROOT / "docs" / "charts" / name).write_text(svg, encoding="utf-8")
+    print(f"Wrote docs/findings.md and {len(charts)} charts")
