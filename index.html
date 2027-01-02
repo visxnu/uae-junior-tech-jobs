@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which skills do UAE junior tech ads ask for?</title>
+<meta name="description" content="Pick the skills you know and see which UAE junior tech job ads name them.">
+<style>
+:root{color-scheme:light dark;--page:#eef3f4;--panel:#fff;--ink:#12262b;--soft:#4d6369;--line:#d3dfe1;--bar:#a9cdd1;--on:#0b6e78;--on-ink:#fff}
+@media (prefers-color-scheme:dark){:root{--page:#0f1b1e;--panel:#17272b;--ink:#e9f1f2;--soft:#a3b7bb;--line:#2b4046;--bar:#2f5960;--on:#5cc3cd;--on-ink:#08282c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:48px 24px 64px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;max-width:18ch;text-wrap:balance}
+h2{font-size:20px;margin:0 0 4px}
+p{margin:0;max-width:65ch}
+.soft{color:var(--soft)}
+.small{font-size:15px}
+fieldset{border:0;padding:0;margin:32px 0 20px;display:flex;flex-wrap:wrap;gap:8px}
+legend{padding:0;margin-bottom:8px;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+.type{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:8px 16px}
+.type[aria-pressed=true]{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--panel);border-radius:14px;padding:24px}
+.skill{display:grid;grid-template-columns:20px minmax(0,190px) 1fr 28px;gap:10px;align-items:center;width:100%;min-height:40px;border:0;background:none;text-align:left;padding:4px 0}
+.box{width:20px;height:20px;border:2px solid var(--soft);border-radius:5px;display:grid;place-items:center;font-size:14px;line-height:1;color:transparent}
+.skill[aria-pressed=true] .box{background:var(--on);border-color:var(--on);color:var(--on-ink)}
+.bar{height:18px;border-radius:0 4px 4px 0;background:var(--bar)}
+.skill[aria-pressed=true] .bar{background:var(--on)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+#skills{margin-top:16px}
+#answer{font-size:26px;line-height:1.25;font-weight:650;letter-spacing:-.01em}
+#clear{margin-top:12px;border:0;background:none;padding:4px 0;color:var(--on);text-decoration:underline}
+ul{list-style:none;margin:20px 0 0;padding:0;max-height:560px;overflow:auto}
+li{border-top:1px solid var(--line);padding:12px 0}
+li b{font-weight:600}
+mark{background:none;color:var(--on);font-weight:600}
+footer{margin-top:32px;display:grid;gap:8px}
+a{color:var(--on)}
+@media (max-width:760px){main{padding:32px 16px 48px}.cols{grid-template-columns:minmax(0,1fr)}.panel{padding:20px 16px}.skill{grid-template-columns:20px minmax(0,140px) 1fr 24px}ul{max-height:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Which skills do UAE junior tech ads ask for?</h1>
+  <p class="soft"><span id="total"></span> job ads from December 2026. Tick the skills you know, and see which ads name them.</p>
+
+  <fieldset id="types"><legend>Type of job</legend></fieldset>
+
+  <div class="cols">
+    <section class="panel">
+      <h2>Skills named in the ads</h2>
+      <p class="soft small">The number is how many ads name the skill.</p>
+      <div id="skills"></div>
+    </section>
+    <section class="panel">
+      <p id="answer" aria-live="polite"></p>
+      <p id="note" class="soft small"></p>
+      <button id="clear" type="button">Clear my skills</button>
+      <ul id="ads" tabindex="0" aria-label="Matching ads"></ul>
+    </section>
+  </div>
+
+  <footer class="soft small">
+    <p>This is a small sample, chosen by hand for someone who knows Python, SQL and AI. It doesn't describe the whole UAE market. The notes name each ad's main skills, not every skill.</p>
+    <p><a href="https://github.com/visxnu/uae-junior-tech-jobs">See the data, SQL and method on GitHub</a></p>
+  </footer>
+</main>
+<script src="docs/data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const known = new Set();
+let type = "All";
+
+function element(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+function countSkills(ads) {
+  const counts = new Map();
+  for (const ad of ads) for (const skill of ad.skills) counts.set(skill, (counts.get(skill) || 0) + 1);
+  return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
+function drawTypes() {
+  for (const name of ["All", "AI", "Data", "Software", "IT support", "Teaching"]) {
+    const button = element("button", {type: "button", className: "type", textContent: name});
+    button.onclick = () => { type = name; draw(); };
+    $("types").append(button);
+  }
+}
+
+function draw() {
+  const ads = ADS.filter(ad => type === "All" || ad.type === type);
+  const counts = countSkills(ads);
+  const most = counts.length ? counts[0][1] : 1;
+  const focused = document.activeElement?.dataset?.skill;
+
+  for (const button of $("types").querySelectorAll("button"))
+    button.setAttribute("aria-pressed", button.textContent === type);
+
+  $("skills").replaceChildren(...counts.slice(0, 14).map(([skill, count]) => {
+    const bar = element("span", {className: "bar"});
+    bar.style.width = `${100 * count / most}%`;
+    const button = element("button", {type: "button", className: "skill"},
+      element("span", {className: "box", textContent: "✓", ariaHidden: "true"}),
+      element("span", {textContent: skill}), bar,
+      element("span", {className: "num", textContent: count}));
+    button.dataset.skill = skill;
+    button.setAttribute("aria-pressed", known.has(skill));
+    button.onclick = () => { known.has(skill) ? known.delete(skill) : known.add(skill); draw(); };
+    return button;
+  }));
+  if (focused) [...$("skills").children].find(b => b.dataset.skill === focused)?.focus();
+
+  const hits = ad => ad.skills.filter(skill => known.has(skill)).length;
+  const matching = known.size ? ads.filter(hits).sort((a, b) => hits(b) - hits(a)) : ads;
+  $("answer").textContent = known.size
+    ? `${matching.length} of ${ads.length} ads name at least one of your skills`
+    : `${ads.length} ads. Tick a skill to start.`;
+  $("note").textContent = known.size ? `You know: ${[...known].join(", ")}. Best matches come first.` : "";
+  $("clear").hidden = !known.size;
+
+  $("ads").replaceChildren(...matching.map(ad => {
+    const skills = element("div", {className: "small soft"});
+    ad.skills.forEach((skill, i) => skills.append(i ? ", " : "",
+      known.has(skill) ? element("mark", {textContent: skill}) : skill));
+    if (!ad.skills.length) skills.textContent = "No specific skill noted";
+    const years = ad.years === null ? "years not clear" : ad.years === 0 ? "no experience needed" : `${ad.years}+ years`;
+    const place = ad.place === "Not stated" ? "UAE" : ad.place;
+    return element("li", {}, element("b", {textContent: ad.title}),
+      element("div", {className: "small", textContent: `${place}, ${years}`}), skills);
+  }));
+}
+
+$("total").textContent = ADS.length;
+$("clear").onclick = () => { known.clear(); draw(); };
+drawTypes();
+draw();
+</script>
+</body>
+</html>

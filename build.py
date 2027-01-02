@@ -1,5 +1,5 @@
 """Load data/ads.csv into SQLite, run sql/questions.sql, and write docs/findings.md
-and the charts in docs/charts.
+the charts in docs/charts, and docs/data.js for the dashboard (index.html).
 
 Usage:
     python build.py
@@ -7,6 +7,7 @@ Usage:
 It needs only Python 3.10 or newer.
 """
 import csv
+import json
 import re
 import sqlite3
 from pathlib import Path
@@ -61,6 +62,20 @@ def report(db):
     return "\n\n".join(text) + "\n"
 
 
+def dashboard_data(db):
+    """The ads as JavaScript, so index.html also works when opened from a folder."""
+    skills = {}
+    for ad_id, skill in db.execute("SELECT ad_id, skill FROM ad_skills ORDER BY ad_id, rowid"):
+        skills.setdefault(ad_id, []).append(skill)
+    ads = [{"title": title, "type": category, "place": emirate, "years": years,
+            "degree": degree, "skills": skills.get(ad_id, [])}
+           for ad_id, title, category, emirate, years, degree in db.execute(
+               "SELECT ad_id, title, category, emirate, min_years, degree FROM ads "
+               "ORDER BY posted_date DESC, ad_id")]
+    rows = ",\n".join("  " + json.dumps(ad, ensure_ascii=False) for ad in ads)
+    return f"// Written by build.py. Do not edit.\nconst ADS = [\n{rows}\n];\n"
+
+
 if __name__ == "__main__":
     db = load()
     (ROOT / "docs" / "findings.md").write_text(report(db), encoding="utf-8")
@@ -68,4 +83,5 @@ if __name__ == "__main__":
     (ROOT / "docs" / "charts").mkdir(exist_ok=True)
     for name, svg in charts.items():
         (ROOT / "docs" / "charts" / name).write_text(svg, encoding="utf-8")
-    print(f"Wrote docs/findings.md and {len(charts)} charts")
+    (ROOT / "docs" / "data.js").write_text(dashboard_data(db), encoding="utf-8")
+    print(f"Wrote docs/findings.md, docs/data.js and {len(charts)} charts")

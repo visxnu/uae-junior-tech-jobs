@@ -1,4 +1,5 @@
 import csv
+import json
 import re
 import sys
 from pathlib import Path
@@ -7,7 +8,7 @@ import pytest
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
-from build import load, questions, report  # noqa: E402
+from build import dashboard_data, load, questions, report  # noqa: E402
 from charts import bar_chart, draw_all  # noqa: E402
 from skills import find_skills, minimum_years  # noqa: E402
 
@@ -96,3 +97,13 @@ def test_charts_are_up_to_date():
     for name, svg in draw_all(load(), dict(questions())).items():
         saved = (ROOT / "docs" / "charts" / name).read_text(encoding="utf-8")
         assert saved == svg, f"{name} is old. Run python build.py and commit docs/charts"
+
+
+def test_dashboard_data_matches_the_database():
+    db = load()
+    saved = (ROOT / "docs" / "data.js").read_text(encoding="utf-8")
+    assert saved == dashboard_data(db), "Run python build.py and commit docs/data.js"
+    ads = json.loads(saved[saved.index("["):saved.rindex("]") + 1])
+    assert len(ads) == db.execute("SELECT COUNT(*) FROM ads").fetchone()[0]
+    assert sum(len(ad["skills"]) for ad in ads) == db.execute(
+        "SELECT COUNT(*) FROM ad_skills").fetchone()[0]

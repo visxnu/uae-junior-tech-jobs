@@ -33,6 +33,7 @@ What do employers in the UAE ask for in junior AI, software, data and IT support
 2. `skills.py` turns notes such as "Python or Java; SQL" into separate skills, and "2 to 4 years" into a number.
 3. `build.py` loads the ads into SQLite, runs the queries in `sql/questions.sql` and writes the findings.
 4. `charts.py` draws the charts from the same answers, so they always match the tables.
+5. `index.html` is an interactive page: tick the skills you know and see which ads name them. Download the project and open the file in a browser.
 
 ## Limits
 - **The sample is not random.** The ads were picked during a job search because they looked suitable for someone who knows Python, SQL and AI. That makes those skills look more common than they are across the market.
@@ -56,6 +57,6 @@ To run the tests: `pip install pytest`, then `python -m pytest`.
 - [x] Record the degree requirement for every new ad
 - [ ] Add newer ads each week
 - [x] Add charts
-- [ ] Make a one-page dashboard
+- [x] Make a one-page dashboard
 
 I built this with help from an AI assistant.
