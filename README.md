@@ -4,6 +4,8 @@
 
 This is a small sample chosen by hand, so it describes these 82 ads and not the whole UAE market.
 
+**[Try the interactive page](https://visxnu.github.io/uae-junior-tech-jobs/)**: tick the skills you know and see which ads name them.
+
 ## Findings so far
 
 <picture>
@@ -33,7 +35,7 @@ What do employers in the UAE ask for in junior AI, software, data and IT support
 2. `skills.py` turns notes such as "Python or Java; SQL" into separate skills, and "2 to 4 years" into a number.
 3. `build.py` loads the ads into SQLite, runs the queries in `sql/questions.sql` and writes the findings.
 4. `charts.py` draws the charts from the same answers, so they always match the tables.
-5. `index.html` is an interactive page: tick the skills you know and see which ads name them. Download the project and open the file in a browser.
+5. `index.html` is an interactive page: tick the skills you know and see which ads name them. It also works offline: open the file in a browser.
 
 ## Limits
 - **The sample is not random.** The ads were picked during a job search because they looked suitable for someone who knows Python, SQL and AI. That makes those skills look more common than they are across the market.
